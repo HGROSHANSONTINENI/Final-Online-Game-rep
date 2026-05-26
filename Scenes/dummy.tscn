@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://vwg2ree4xk1n"]
+
+[ext_resource type="Script" uid="uid://dwu2b7q0h336x" path="res://Scripts/dummy.gd" id="1_s0uyp"]
+[ext_resource type="Script" uid="uid://d3vlo6l2jpm66" path="res://Scripts/damage_handler.gd" id="2_5d6mj"]
+[ext_resource type="Texture2D" uid="uid://yo0teoa1jle3" path="res://Art/Crate.png" id="2_s0uyp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmspm"]
+size = Vector2(72, 73.75)
+
+[node name="Dummy" type="RigidBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_s0uyp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-9.53674e-07, -2)
+scale = Vector2(2.52344, 2.33105)
+texture = ExtResource("2_s0uyp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2.875)
+shape = SubResource("RectangleShape2D_xmspm")
+
+[node name="DamageHandler" type="Node2D" parent="."]
+script = ExtResource("2_5d6mj")

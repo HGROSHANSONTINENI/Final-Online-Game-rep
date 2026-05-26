@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://ewulygdca57q"]
+
+[ext_resource type="Texture2D" uid="uid://e0ah7qvch4gp" path="res://Art/Clouds.png" id="1_fcyt7"]
+[ext_resource type="Texture2D" uid="uid://6foyxo0olre6" path="res://Art/Cloud3.png" id="2_sytix"]
+[ext_resource type="Texture2D" uid="uid://ctrup8o1q0dxs" path="res://Art/Cloud2.png" id="3_rmn2t"]
+[ext_resource type="Script" uid="uid://b4lnomyk73pk0" path="res://Scripts/cloud.gd" id="4_rq1uo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qy4vw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fcyt7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_sytix")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rmn2t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Cloud" type="AnimatedSprite2D"]
+texture_filter = 1
+position = Vector2(1, -2)
+scale = Vector2(3.99468, 4.15625)
+sprite_frames = SubResource("SpriteFrames_qy4vw")
+script = ExtResource("4_rq1uo")

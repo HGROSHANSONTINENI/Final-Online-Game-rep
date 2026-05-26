@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://coduvsr67iajg"]
+
+[ext_resource type="Script" uid="uid://tba7b0g8qsbf" path="res://WeaponSystemScript.gd" id="1_kjh2o"]
+[ext_resource type="Texture2D" uid="uid://cwo0m2lieyyw6" path="res://icon.svg" id="2_kjh2o"]
+[ext_resource type="PackedScene" uid="uid://ckyfvkc5abq45" path="res://Scenes/Player.tscn" id="3_2vb6f"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ensf5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjh2o"]
+size = Vector2(23, 109)
+
+[node name="Weapon" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_kjh2o")
+maxDistance = 450.0
+Max_range = 15.0
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_ensf5")
+
+[node name="Handle" type="Sprite2D" parent="."]
+scale = Vector2(1, 0.460938)
+texture = ExtResource("2_kjh2o")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(74, -3.5)
+scale = Vector2(0.265625, 0.929688)
+texture = ExtResource("2_kjh2o")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(74.5, -4.5)
+shape = SubResource("RectangleShape2D_kjh2o")
+
+[node name="Player" parent="." instance=ExtResource("3_2vb6f")]

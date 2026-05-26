@@ -1,0 +1,50 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbdkrqiu7jspd"]
+
+[ext_resource type="Texture2D" uid="uid://dm0cgy1txkpau" path="res://Art/Ladder.png" id="1_10d6d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1j01k"]
+size = Vector2(77.1187, 16.1024)
+
+[node name="Ladder" type="Node2D"]
+
+[node name="Ladder" type="StaticBody2D" parent="."]
+position = Vector2(-905, -340)
+collision_layer = 15
+collision_mask = 15
+metadata/Type = "Metall"
+
+[node name="Sprite2D" type="Sprite2D" parent="Ladder"]
+texture_filter = 1
+position = Vector2(947, 336)
+scale = Vector2(8.45313, 7.76041)
+texture = ExtResource("1_10d6d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(846, 455)
+rotation = 0.28825
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_1j01k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(877, 407)
+rotation = 0.5765
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_1j01k")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(905.376, 342.919)
+rotation = 0.588602
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_1j01k")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(936, 270)
+rotation = 0.459479
+scale = Vector2(0.999999, 0.999999)
+shape = SubResource("RectangleShape2D_1j01k")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(956, 219)
+rotation = 0.539264
+scale = Vector2(0.999998, 0.999998)
+shape = SubResource("RectangleShape2D_1j01k")

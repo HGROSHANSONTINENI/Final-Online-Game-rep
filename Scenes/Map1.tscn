@@ -1,0 +1,76 @@
+[gd_scene load_steps=19 format=3 uid="uid://c3pmertjgpvj3"]
+
+[ext_resource type="Texture2D" uid="uid://mve4mqj5yvgn" path="res://Art/TileMap/GrassCorner.png" id="1_es4yc"]
+[ext_resource type="Script" uid="uid://dchihhpr0sngr" path="res://Scripts/map_1.gd" id="1_uifhc"]
+[ext_resource type="Texture2D" uid="uid://ckbh4lw4mwfri" path="res://Art/TileMap/GrassNormal.png" id="2_hrdr6"]
+[ext_resource type="PackedScene" uid="uid://ctidb1q71h6vb" path="res://Scenes/playerv_2.tscn" id="2_j2fs2"]
+[ext_resource type="Texture2D" uid="uid://sklvtfekbjgi" path="res://Art/TileMap/Ground.png" id="3_uifhc"]
+[ext_resource type="Texture2D" uid="uid://cfgi3br7t0q4m" path="res://Art/TileMap/GroundEdge.png" id="4_j2fs2"]
+[ext_resource type="Texture2D" uid="uid://bgm2badej2k77" path="res://Art/TileMap/GroundBottomEdge.png" id="5_kpjo8"]
+[ext_resource type="Texture2D" uid="uid://21xbu80w6nyn" path="res://Art/TileMap/BottomGround.png" id="6_ynalf"]
+[ext_resource type="PackedScene" uid="uid://bqrkrtsm5meov" path="res://Scenes/Trampoline.tscn" id="13_eka4w"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nfx6i"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j3yda"]
+texture = ExtResource("1_es4yc")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gaj3i"]
+texture = ExtResource("2_hrdr6")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5kecc"]
+texture = ExtResource("3_uifhc")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fgv63"]
+texture = ExtResource("4_j2fs2")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qk1ka"]
+texture = ExtResource("5_kpjo8")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_41vac"]
+texture = ExtResource("6_ynalf")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_r2i1d"]
+physics_layer_0/collision_layer = 7
+physics_layer_0/collision_mask = 7
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_nfx6i")
+sources/0 = SubResource("TileSetAtlasSource_j3yda")
+sources/1 = SubResource("TileSetAtlasSource_gaj3i")
+sources/3 = SubResource("TileSetAtlasSource_5kecc")
+sources/4 = SubResource("TileSetAtlasSource_fgv63")
+sources/7 = SubResource("TileSetAtlasSource_qk1ka")
+sources/8 = SubResource("TileSetAtlasSource_41vac")
+
+[sub_resource type="GDScript" id="GDScript_j2fs2"]
+
+[node name="Map1" type="Node2D"]
+script = ExtResource("1_uifhc")
+player_scene = ExtResource("2_j2fs2")
+
+[node name="TileMap" type="TileMap" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_r2i1d")
+format = 2
+layer_0/tile_data = PackedInt32Array(458759, 1, 0, 458758, 1, 0, 458757, 1, 0, 458756, 1, 0, 458755, 1, 0, 458754, 1, 0, 458753, 1, 0, 458752, 1, 0, 524287, 0, 0, 458760, 1, 0, 458761, 1, 0, 458762, 1, 0, 458763, 1, 0, 458764, 1, 0, 458765, 1, 0, 458766, 1, 0, 458767, 1, 0, 458768, 1, 0, 458769, 1, 0, 458770, 0, 268435456, 589823, 4, 0, 524306, 4, 268435456, 524288, 3, 0, 524289, 3, 0, 524290, 3, 0, 524291, 3, 0, 524292, 3, 0, 524293, 3, 0, 524294, 3, 0, 524295, 3, 0, 524296, 3, 0, 524297, 3, 0, 524298, 3, 0, 524299, 3, 0, 524300, 3, 0, 524301, 3, 0, 524302, 3, 0, 524303, 3, 0, 524304, 3, 0, 524305, 3, 0, 589825, 3, 0, 655361, 3, 0, 720897, 3, 0, 589826, 3, 0, 655362, 3, 0, 720898, 3, 0, 589827, 3, 0, 655363, 3, 0, 720899, 3, 0, 589828, 3, 0, 655364, 3, 0, 720900, 3, 0, 589829, 3, 0, 655365, 3, 0, 720901, 3, 0, 589830, 3, 0, 655366, 3, 0, 720902, 3, 0, 589831, 3, 0, 655367, 3, 0, 720903, 3, 0, 589832, 3, 0, 655368, 3, 0, 720904, 3, 0, 589833, 3, 0, 655369, 3, 0, 720905, 3, 0, 589834, 3, 0, 655370, 3, 0, 720906, 3, 0, 589835, 3, 0, 655371, 3, 0, 720907, 3, 0, 589836, 3, 0, 655372, 3, 0, 720908, 3, 0, 589837, 3, 0, 655373, 3, 0, 720909, 3, 0, 589838, 3, 0, 655374, 3, 0, 720910, 3, 0, 589839, 3, 0, 655375, 3, 0, 720911, 3, 0, 589840, 3, 0, 655376, 3, 0, 720912, 3, 0, 589841, 3, 0, 655377, 3, 0, 720913, 3, 0, 589824, 3, 0, 655360, 3, 0, 720896, 3, 0, 655359, 4, 0, 720895, 4, 0, 786431, 4, 0, 589842, 4, 268435456, 655378, 4, 268435456, 720914, 4, 268435456, 851967, 7, 0, 786432, 8, 0, 786433, 8, 0, 786434, 8, 0, 786435, 8, 0, 786436, 8, 0, 786437, 8, 0, 786438, 8, 0, 786439, 8, 0, 786440, 8, 0, 786441, 8, 0, 786442, 8, 0, 786443, 8, 0, 786444, 8, 0, 786445, 8, 0, 786446, 8, 0, 786448, 8, 0, 786447, 8, 0, 786449, 8, 0, 786450, 7, 268435456)
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Clouds" type="Node2D" parent="."]
+script = SubResource("GDScript_j2fs2")
+
+[node name="Trampoline" parent="." instance=ExtResource("13_eka4w")]
+position = Vector2(182, 431)
+scale = Vector2(3.54167, 2.29167)

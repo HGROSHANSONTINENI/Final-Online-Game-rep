@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://1krr838nu3k5"]
+
+[ext_resource type="PackedScene" uid="uid://ctidb1q71h6vb" path="res://Scenes/playerv_2.tscn" id="1_loxhc"]
+[ext_resource type="PackedScene" uid="uid://dn1flk4os0rwv" path="res://Scenes/final_weapon.tscn" id="2_n0hxr"]
+
+[node name="PlayerNode" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_loxhc")]
+position = Vector2(327, 269)
+
+[node name="Hammer" parent="." instance=ExtResource("2_n0hxr")]
+position = Vector2(429, 270)
+collision_layer = 2
+collision_mask = 2

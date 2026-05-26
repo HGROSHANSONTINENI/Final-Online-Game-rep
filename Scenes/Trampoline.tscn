@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://bqrkrtsm5meov"]
+
+[ext_resource type="Texture2D" uid="uid://dg5uwu67v38n0" path="res://Art/Trampoline1.png" id="1_2tg7s"]
+[ext_resource type="Texture2D" uid="uid://bh6447hqf88rq" path="res://Art/Trampoline2.png" id="2_4b0je"]
+[ext_resource type="Texture2D" uid="uid://veqawxgcm8dj" path="res://Art/Trampoline3.png" id="3_1lgx0"]
+[ext_resource type="Script" uid="uid://m4ce70ylp35e" path="res://Scripts/trampoline.gd" id="4_4b0je"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4fpji"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2tg7s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1lgx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4b0je")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2tg7s")
+}],
+"loop": false,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1lgx0"]
+radius = 13.0535
+height = 38.6875
+
+[node name="Trampoline" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_4fpji")
+frame = 2
+frame_progress = 1.0
+script = ExtResource("4_4b0je")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-3, 2)
+scale = Vector2(1.14912, 0.390244)
+shape = SubResource("CapsuleShape2D_1lgx0")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://clpmelvv4p3xw"]
+
+[ext_resource type="Texture2D" uid="uid://cw6vempuyiu3x" path="res://Art/TNT.png" id="1_sntco"]
+[ext_resource type="Script" uid="uid://cnhso0q8r2j2m" path="res://tnt.gd" id="1_ytdgb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytdgb"]
+size = Vector2(75, 74)
+
+[sub_resource type="Curve" id="Curve_3iocd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.411765, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="TNT" type="RigidBody2D"]
+collision_layer = 15
+collision_mask = 15
+script = ExtResource("1_ytdgb")
+
+[node name="TNTSPRITE" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(12.5, -14)
+scale = Vector2(2.523, 2.523)
+texture = ExtResource("1_sntco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(13.5, -13)
+shape = SubResource("RectangleShape2D_ytdgb")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 200
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 200.0
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+scale_amount_curve = SubResource("Curve_3iocd")
+color = Color(0.812781, 0.437187, 0.275458, 1)

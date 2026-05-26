@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://cvfltaqla00k3"]
+
+[ext_resource type="Script" uid="uid://5quqedggwywf" path="res://Scripts/game_button.gd" id="1_d21eu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xv2g7"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Button" type="Button"]
+offset_right = 119.0
+offset_bottom = 46.0
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xv2g7")
+alignment = 0
+script = ExtResource("1_d21eu")

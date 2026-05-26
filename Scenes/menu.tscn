@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://byb6ensylaf5p"]
+
+[ext_resource type="Script" uid="uid://l8jc23o6ynm8" path="res://Scripts/connection_manager.gd" id="1_1rerr"]
+[ext_resource type="PackedScene" uid="uid://c6r0tsy4hqkol" path="res://Scenes/Creation.tscn" id="2_xhh6f"]
+
+[node name="menu" type="Node2D"]
+
+[node name="ConnectionManager" type="Node2D" parent="."]
+script = ExtResource("1_1rerr")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="ConnectionManager"]
+spawn_path = NodePath("../../Players")
+
+[node name="Players" type="Node" parent="."]
+
+[node name="Creation" parent="." instance=ExtResource("2_xhh6f")]

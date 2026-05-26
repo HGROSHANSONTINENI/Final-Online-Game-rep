@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://ctidb1q71h6vb"]
+
+[ext_resource type="Script" uid="uid://com1owblrofxu" path="res://Scripts/playerv_2.gd" id="1_qc3a7"]
+[ext_resource type="Texture2D" uid="uid://c4iembd22vg8y" path="res://Art/Viking.png" id="2_agvru"]
+[ext_resource type="PackedScene" uid="uid://dn1flk4os0rwv" path="res://Scenes/final_weapon.tscn" id="2_qc3a7"]
+[ext_resource type="Texture2D" uid="uid://bklmj3doifsfg" path="res://Hands.png" id="4_agvru"]
+[ext_resource type="Script" uid="uid://bd8jysxoil4cm" path="res://Scripts/hands.gd" id="4_lnpfg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3hsr"]
+size = Vector2(69.5, 71.75)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2o3t6"]
+
+[node name="Playerv2" type="RigidBody2D"]
+script = ExtResource("1_qc3a7")
+
+[node name="PlayerSprite" type="Sprite2D" parent="."]
+texture_filter = 3
+position = Vector2(0, -5.96046e-08)
+scale = Vector2(3.59375, 3.57813)
+texture = ExtResource("2_agvru")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_q3hsr")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_2o3t6")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.01
+drag_top_margin = 0.01
+drag_right_margin = 0.01
+drag_bottom_margin = 0.01
+
+[node name="Shoulder" type="Marker2D" parent="."]
+position = Vector2(-31, 18)
+
+[node name="FinalWeapon" parent="." instance=ExtResource("2_qc3a7")]
+z_index = 1
+position = Vector2(95, 9)
+collision_layer = 2
+collision_mask = 2
+
+[node name="PinJoint2D" type="PinJoint2D" parent="."]
+node_a = NodePath("..")
+node_b = NodePath("../FinalWeapon")
+
+[node name="Hands" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-32, 20)
+scale = Vector2(3.30322, 2.94141)
+texture = ExtResource("4_agvru")
+offset = Vector2(10, 3)
+script = ExtResource("4_lnpfg")
+scale_factor = 2

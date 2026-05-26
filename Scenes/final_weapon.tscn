@@ -1,0 +1,113 @@
+[gd_scene load_steps=19 format=3 uid="uid://dn1flk4os0rwv"]
+
+[ext_resource type="Script" uid="uid://d6u82yq3pbq" path="res://Scripts/final_weapon.gd" id="1_mjo7v"]
+[ext_resource type="Texture2D" uid="uid://bbanssu2polx8" path="res://Art/Weapon_Axe.png" id="2_6lly2"]
+[ext_resource type="AudioStream" uid="uid://bnsxy76lf3ho1" path="res://SoundEffects/hit_cardboardb_1.wav" id="3_id0s3"]
+[ext_resource type="AudioStream" uid="uid://dv35yiylf51dx" path="res://SoundEffects/hit_cardboardb_2.wav" id="4_qxs1h"]
+[ext_resource type="AudioStream" uid="uid://bx63oxdmilsys" path="res://SoundEffects/hit_cardboardb_5.wav" id="5_cp8rn"]
+[ext_resource type="AudioStream" uid="uid://8mp046dtf84p" path="res://SoundEffects/hit_cardboardb_3.wav" id="6_srg61"]
+[ext_resource type="AudioStream" uid="uid://dhf7scbjaihru" path="res://SoundEffects/hit_metal_1.wav" id="7_0p02k"]
+[ext_resource type="AudioStream" uid="uid://cowyhaxj5be2g" path="res://SoundEffects/hit_metal_2.wav" id="8_v2v2y"]
+[ext_resource type="AudioStream" uid="uid://ba2fycdicdaeb" path="res://SoundEffects/hit_metal_3.wav" id="9_ipnbc"]
+[ext_resource type="AudioStream" uid="uid://d0yb8nt2yct6u" path="res://SoundEffects/hit_metal_4.wav" id="10_4ejd5"]
+[ext_resource type="AudioStream" uid="uid://crkb0gc1lurmw" path="res://SoundEffects/hit_stoneb_1.wav" id="11_7ycwp"]
+[ext_resource type="AudioStream" uid="uid://celju6r7yixju" path="res://SoundEffects/hit_stoneb_2.wav" id="12_cio17"]
+[ext_resource type="AudioStream" uid="uid://bxh8ov5ot51he" path="res://SoundEffects/hardhit_stoneb_1.wav" id="13_mltjk"]
+[ext_resource type="AudioStream" uid="uid://bra6a0d36cpsb" path="res://SoundEffects/hardhit_stoneb_2.wav" id="14_ugxvt"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lldje"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6lly2"]
+radius = 29.0
+height = 108.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_id0s3"]
+radius = 33.0
+height = 100.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_43ube"]
+radius = 14.1421
+
+[node name="FinalWeapon" type="RigidBody2D"]
+center_of_mass_mode = 1
+center_of_mass = Vector2(74.5, -3.5)
+script = ExtResource("1_mjo7v")
+max_angular = 1e+06
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_lldje")
+
+[node name="NoclipCheck" type="Area2D" parent="."]
+modulate = Color(1, 1, 1, 0.388235)
+z_index = -1
+collision_layer = 15
+collision_mask = 15
+
+[node name="HeadCollision" type="CollisionShape2D" parent="NoclipCheck"]
+position = Vector2(63, -4)
+shape = SubResource("CapsuleShape2D_6lly2")
+
+[node name="HeadCollision" type="CollisionShape2D" parent="."]
+position = Vector2(63, -4)
+shape = SubResource("CapsuleShape2D_6lly2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(46, -9)
+rotation = 2.35619
+scale = Vector2(4.61276, 4.70569)
+texture = ExtResource("2_6lly2")
+flip_h = true
+
+[node name="Handle" type="Marker2D" parent="."]
+position = Vector2(-31, -23)
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(62, -2)
+shape = SubResource("CapsuleShape2D_id0s3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(20, 20)
+shape = SubResource("CircleShape2D_43ube")
+
+[node name="SoundManager" type="Node2D" parent="."]
+
+[node name="CardBoard1" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("3_id0s3")
+
+[node name="CardBoard2" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("4_qxs1h")
+
+[node name="CardBoard3" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("5_cp8rn")
+
+[node name="CardBoard4" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("6_srg61")
+
+[node name="Metal1" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("7_0p02k")
+
+[node name="Metal2" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("8_v2v2y")
+
+[node name="Metal3" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("9_ipnbc")
+
+[node name="Metal4" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("10_4ejd5")
+
+[node name="Brick1" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("11_7ycwp")
+
+[node name="Brick2" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("12_cio17")
+
+[node name="Brick3" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("13_mltjk")
+
+[node name="Brick4" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("14_ugxvt")

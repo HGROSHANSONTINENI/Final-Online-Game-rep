@@ -1,0 +1,67 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6r0tsy4hqkol"]
+
+[ext_resource type="Script" uid="uid://cxyksh8b7dmlt" path="res://Scripts/server.gd" id="1_wdree"]
+[ext_resource type="Script" uid="uid://ctdetw477j2bu" path="res://Scripts/button.gd" id="2_i1m4e"]
+[ext_resource type="Script" uid="uid://ym53wg56d6ea" path="res://Scripts/test_play.gd" id="3_i1m4e"]
+
+[node name="Creation" type="Node2D"]
+script = ExtResource("1_wdree")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 454.0
+offset_top = -30.0
+offset_right = 454.0
+offset_bottom = -30.0
+
+[node name="Panel" type="Panel" parent="Control"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 156.0
+offset_right = 331.0
+offset_bottom = 455.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0979228
+anchor_right = 0.225519
+anchor_bottom = 0.237458
+offset_right = 249.0
+offset_bottom = 224.0
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 20
+
+[node name="LineEdit" type="LineEdit" parent="Control"]
+layout_mode = 0
+offset_left = -441.0
+offset_top = 353.0
+offset_right = -87.0
+offset_bottom = 384.0
+text = "hi"
+
+[node name="CreateServer" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -439.0
+offset_top = 396.0
+offset_right = -216.0
+offset_bottom = 449.0
+text = "HOST
+"
+script = ExtResource("2_i1m4e")
+
+[node name="TestPlay" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -395.0
+offset_top = 182.0
+offset_right = -181.0
+offset_bottom = 233.0
+text = "Test
+"
+script = ExtResource("3_i1m4e")
