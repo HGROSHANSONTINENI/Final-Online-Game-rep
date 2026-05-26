@@ -159,7 +159,7 @@ font_weight = 475
 metadata/_edit_horizontal_guides_ = [54.0]
 
 [node name="Playerv2" parent="." instance=ExtResource("2_qxevg")]
-position = Vector2(17119, -5036)
+position = Vector2(553, 34)
 max_velocity = 5000.0
 
 [node name="Ground" type="TileMap" parent="."]
