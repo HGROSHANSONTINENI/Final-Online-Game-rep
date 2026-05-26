@@ -53,7 +53,8 @@ cloud_scene = ExtResource("4_cnfc3")
 spawn_interval_max = 5.0
 spawn_y_min = -250.0
 spawn_y_max = 0.0
-cloud_lifetime = 1000.0
+cloud_lifetime = 100.0
+extra_spawn_distance = 250.0
 
 [node name="Shoulder" type="Marker2D" parent="."]
 position = Vector2(-31, 18)
@@ -63,6 +64,7 @@ z_index = 1
 position = Vector2(95, 9)
 collision_layer = 2
 collision_mask = 2
+max_velocity = 10000.0
 metadata/Type = "Metall"
 
 [node name="Hands" type="Sprite2D" parent="."]
@@ -88,8 +90,11 @@ shoulder_offset = Vector2(0, 0)
 position = Vector2(24, 18)
 
 [node name="PinJoint2D" type="PinJoint2D" parent="."]
+position = Vector2(0, 1)
 node_a = NodePath("..")
 node_b = NodePath("../FinalWeapon")
+softness = 3.0
+motor_target_velocity = 3.49066
 
 [node name="DamageHandler" type="Node2D" parent="."]
 script = ExtResource("7_fscos")

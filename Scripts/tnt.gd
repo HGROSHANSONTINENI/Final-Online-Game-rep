@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-@export var explosion_force: float = 500.0
+@export var explosion_force: float = 200.0
 @export var explosion_damage: int = 25
 @export var trigger_speed: float = 200.0
 

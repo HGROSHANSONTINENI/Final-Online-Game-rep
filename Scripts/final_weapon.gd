@@ -16,7 +16,7 @@ extends RigidBody2D
 @export var max_angular: float = 2000.0
 @export var block_power: float = 600.0
 @export var block_stun_time: float = 1.0
-@export var charge_multyplier: float = 1.0
+@export var charge_multyplier: float = 0.2
 
 var throw_force: float = 3000.0
 var grounded: bool
@@ -346,7 +346,7 @@ func _on_water_exited(body) -> void:
 	if body is TileMap and body.has_meta("Type") and body.get_meta("Type") == "Water":
 		in_water = false
 		linear_damp = 0.0
-		gravity_scale = 3.0
+		gravity_scale = 1
 		player.linear_damp = 0.35
 		player.gravity_scale = 1.5
 		player.mass /= 1.2

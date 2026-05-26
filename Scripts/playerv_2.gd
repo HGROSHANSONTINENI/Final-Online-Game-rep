@@ -14,7 +14,7 @@ func _ready():
 	damage_handler.died.connect(_on_died)
 
 	mass = 2
-	linear_damp = 0.5
+	linear_damp = 0.35
 	gravity_scale = 1
 	lock_rotation = true
 	Og_pos = global_position
