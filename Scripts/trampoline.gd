@@ -1,7 +1,7 @@
 extends AnimatedSprite2D
 
 @onready var area = $Area2D
-@export var launch_power: float = 20000
+@export var launch_power: float = 10000
 
 func _ready() -> void:
 	area.body_entered.connect(launch)

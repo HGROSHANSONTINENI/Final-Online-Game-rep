@@ -13,12 +13,17 @@ extends RigidBody2D
 @export var force: float = 1000.0
 @export var knockback_multyplier: float = 10.0
 @export var max_velocity: float = 100000.0
-@export var max_angular: float = 2000.0
+@export var max_angular: float = 450.0
 @export var block_power: float = 600.0
 @export var block_stun_time: float = 1.0
 @export var charge_multyplier: float = 0.2
+@export var min_reach: float = 30.0  
+@onready var wind_sound:= $Wind 
+@export var min_wind_speed: float = 0.0
+@export var max_wind_volume: float = 0.0
+@export var min_wind_volume: float = -20
 
-var throw_force: float = 3000.0
+var throw_force: float = 300.0
 var grounded: bool
 var charging: bool
 var charge: float
@@ -30,6 +35,7 @@ var deffered_mode: bool = false
 var throwing: bool = false
 var vulnerable: bool = false
 var timer: float = 0
+var natural_joint_length: float = 100.0
 
 var prev_collision
 
@@ -37,11 +43,13 @@ var prev_collision
 
 func _ready() -> void:
 	
-	print(max_velocity)
-		
+
+	natural_joint_length = global_position.distance_to(player.global_position)
 	prev_collision = collision_layer
 	var sync = $MultiplayerSynchronizer
 	var config = SceneReplicationConfig.new()
+	
+	# Syncing multyplayer properties
 	config.add_property(":global_position")
 	config.add_property(":rotation")
 	config.add_property(":scale")
@@ -69,9 +77,11 @@ func _ready() -> void:
 	hitbox.body_entered.connect(Sound_Player)
 	no_clip_check.body_entered.connect(_on_water_entered)
 	no_clip_check.body_exited.connect(_on_water_exited)
+	
+	angular_damp = 10000.0
 	await get_tree().process_frame
 
-func check_on_floor() -> bool:
+func check_on_floor() -> bool: # function to manually check if the player is touching floor
 	for body in get_colliding_bodies():
 		if body is StaticBody2D or body is TileMap or body is RigidBody2D:
 			return true
@@ -83,54 +93,53 @@ func _input(event: InputEvent) -> void:
 	if throwing:
 		return
 
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed and grounded:
+	if event.is_action_pressed("JumpCharge"):
+		if grounded:
 			var hammer_direction = (global_position - player.global_position).normalized()
 			player.apply_central_impulse(hammer_direction * force * charge)
 			charging = true
+			charge = 0.0
 
-		elif not event.pressed and charging:
+	elif event.is_action_released("JumpCharge"):
+		if charging:
 			charging = false
 			var hammer_direction = (player.global_position - global_position).normalized()
 			
-			# Save and disconnect joint
 			var saved_a = spring.node_a
 			var saved_b = spring.node_b
 			spring.node_a = NodePath("")
 			spring.node_b = NodePath("")
 			
-
-			# LAUNCH!
-			print( hammer_direction, force, charge, charge_multyplier)
 			player.apply_central_impulse(hammer_direction * force * charge * charge_multyplier)
-			
 			charge = 0.0
 			scale = original_scale
 			
-			# Reconnect after physics processes
 			await get_tree().physics_frame
 			spring.node_a = saved_a
 			spring.node_b = saved_b
 
 
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-		deffered_mode = not deffered_mode
-		if deffered_mode:
-			
+	if event.is_action_pressed("Noclip"):
+
+		if !deffered_mode:
+			deffered_mode = true
 			collision_layer = 0
 			collision_mask = 0
 			hitbox.monitoring = false
+
 		else:
 			await get_tree().physics_frame
 			if no_clip_check.has_overlapping_bodies():
 				for body in no_clip_check.get_overlapping_bodies():
 					if body is StaticBody2D or body is TileMap:
 						return
+			deffered_mode = false
+
 			collision_layer = prev_collision
 			collision_mask = prev_collision
 			hitbox.monitoring = true
 
-	if event is InputEventKey and event.is_action_pressed("CoolAbility"):
+	if event.is_action_pressed("CoolAbility"):
 		throw()
 
 func _physics_process(delta: float) -> void:
@@ -141,12 +150,12 @@ func _physics_process(delta: float) -> void:
 
 	mass = 4.0 if grounded else 1.0
 	player.mass = 1.0 if grounded else 10.0
-	player.gravity_scale = 1.5 if grounded else 1.0
+
 
 	if charging and grounded:
 		charge = min(charge + delta * charge_power, max_charge)
 		var t = charge / max_charge
-		scale = original_scale * (1.0 + t * 0.12)
+		scale = original_scale * (1.0 + t * 0.12) # taking the total scale and increasing procent based
 	else:
 		scale = original_scale
 	timer += delta
@@ -156,8 +165,31 @@ func _physics_process(delta: float) -> void:
 		modulate = Color(1, 1, 1, 1)
 		collision_layer = prev_collision
 		collision_mask = prev_collision
+	update_wind_sound()
 
+func update_wind_sound() -> void:
+	if not wind_sound:
+		return
+
+
+	var speed = linear_velocity.length()
+	
+	if speed < min_wind_speed:
+
+		wind_sound.volume_db = -80.0  # wind based on speed
+
+		return
+	
+	# some AI speed wind ratio thingy. Which scales speed to wind sound.
+	var speed_ratio = clamp((speed - min_wind_speed) / 3000.0, 0.0, 1.0)
+	var volume = lerp(min_wind_volume, max_wind_volume, speed_ratio)
+	wind_sound.volume_db = volume
+	
+
+	wind_sound.pitch_scale = 0.8 + speed_ratio * 0.4  
 func throw() -> void:
+	if deffered_mode:
+		return
 	throwing = true
 	spring.node_a = NodePath("")
 	spring.node_b = NodePath("")
@@ -167,19 +199,17 @@ func throw() -> void:
 	var throw_direction = (get_global_mouse_position() - global_position).normalized()
 	apply_central_impulse(throw_direction * throw_force)
 	apply_torque_impulse(randf_range(-20000, 20000))
-	angular_damp = 0.1
-	gravity_scale = 0.5
+
 
 	await get_tree().create_timer(3).timeout
 
 	freeze = true
-	global_position = player.global_position + Vector2(95, 9)
-	rotation = 0
-	linear_velocity = Vector2.ZERO
-	angular_velocity = 0.0
-	angular_damp = 1.0
-	gravity_scale = 3.0
-	charge = 0.0
+	
+
+	var mouse_dir = (get_global_mouse_position() - player.global_position).normalized()
+	global_position = player.global_position + mouse_dir * natural_joint_length
+	rotation = (get_global_mouse_position() - player.global_position).angle()
+
 
 	await get_tree().physics_frame
 
@@ -213,6 +243,11 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	var target_angle = (mouse_global_pos - player.global_position).angle()
 	var current_angle = state.transform.get_rotation()
 	var angle_diff = angle_difference(current_angle, target_angle)
+	
+	var current_dist = state.transform.origin.distance_to(player.global_position)
+	var direction = (state.transform.origin - player.global_position).normalized()
+	var spring_force = (current_dist - natural_joint_length) * 500.0
+	state.apply_central_force(-direction * spring_force)
 
 	var torque = (angle_diff * rotation_stiffness) - (state.angular_velocity * rotation_damping)
 	state.apply_torque(torque)
@@ -222,7 +257,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	var force_direction = Vector2.RIGHT.rotated(current_angle)
 	state.apply_central_force(force_direction * swing_force)
 
-	# Dampen when stuck on another weapon
+	# dampen when stuck on another weapon
 	var stuck_on_weapon = false
 	for i in state.get_contact_count():
 		var collider = state.get_contact_collider_object(i)
@@ -236,6 +271,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 	var damaged_this_frame = []
 
+
 	for i in state.get_contact_count():
 		var collider = state.get_contact_collider_object(i)
 		
@@ -244,14 +280,14 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 			var normal = state.get_contact_local_normal(i)
 			state.apply_central_force(normal * unstuck_force)
 			break
-		
+		# checking if we hit a player
 		if collider is RigidBody2D and collider.has_method("take_damage") and not collider in damaged_this_frame:
 			damaged_this_frame.append(collider)
 			
 			var linear_speed = state.linear_velocity.length()
 			var angular_speed = abs(state.angular_velocity)
 			var total_speed = linear_speed + (angular_speed * 0.5)
-			var damage = sqrt(total_speed / 3000.0) * 10.0
+			var damage = sqrt(total_speed / 3000.0) * 10.0 # damage calculation where i divided total speed with 3000 because way too high number otherwise
 			damage = clamp(damage, 0.0, 50.0)
 
 			var knockback_direction = state.linear_velocity.normalized()
@@ -279,13 +315,14 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	
 	
 func Sound_Player(body) -> void:
-	
+	# Sound effects, all tilemaps have a metadata string type which maps what type of object they are
 	var speed = self.linear_velocity.length()
 	
 	
 	if body is RigidBody2D or body is TileMap or body is StaticBody2D:
 		var is_metal = body.has_meta("Type") and body.get_meta("Type") == "Metall"
 		var is_brick = body.has_meta("Type") and body.get_meta("Type") == "Stone"
+		var is_wood = body.has_meta("Type") and body.get_meta("Type") == "Wood"
 		for sound in SoundManager.get_children():
 			if sound and sound.playing:
 				return
@@ -317,7 +354,19 @@ func Sound_Player(body) -> void:
 			else:
 				SoundManager.find_child("Brick4").play()
 			return
-			
+		
+		if is_wood:
+			if speed < 5:
+				return  
+			elif speed < 20:
+				SoundManager.find_child("Wood1").play()
+			elif speed < 30:
+				SoundManager.find_child("Wood2").play()
+			elif speed < 60:
+				SoundManager.find_child("Wood3").play()
+			else:
+				SoundManager.find_child("Wood4").play()
+			return			
 			
 		if speed < 5:
 			return  
@@ -332,6 +381,9 @@ func Sound_Player(body) -> void:
 
 			
 var in_water: bool = false
+
+
+
 
 func _on_water_entered(body) -> void:
 	if body is TileMap and body.has_meta("Type") and body.get_meta("Type") == "Water":
@@ -351,6 +403,6 @@ func _on_water_exited(body) -> void:
 		player.gravity_scale = 1.5
 		player.mass /= 1.2
 
-func angle_difference(from: float, to: float) -> float:
+func angle_difference(from: float, to: float) -> float: # AI function. asked it to make a function to calculate angle difference
 	var diff = fmod(to - from, TAU)
 	return fmod(2.0 * diff, TAU) - diff

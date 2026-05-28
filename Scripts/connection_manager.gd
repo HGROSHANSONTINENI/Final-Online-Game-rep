@@ -31,17 +31,17 @@ func setup_multiplayer(pc: WebRTCPeerConnection, host: bool):
 	print("MultiplayerPeer set. My ID: ", multiplayer.get_unique_id())
 
 	if is_host:
-		print("Host: data channel already created.")
+		print("Host datasa chanell created!!!!")
 	else:
-		print("Joiner: waiting for data channel from host...")
+		print("joiner. wait for host")
 		peer_connection.data_channel_received.connect(_on_data_channel_received)
 
 	set_process(true)
-
+#when reciving data
 func _on_data_channel_received(channel: WebRTCDataChannel):
-	print("Joiner: data channel received!")
+	print("Joiner: recived data chanel")
 	data_channel = channel
-
+# connect
 func _process(_delta: float) -> void:
 	if peer_connection:
 		peer_connection.poll()
@@ -52,9 +52,9 @@ func _process(_delta: float) -> void:
 		if data_channel.get_ready_state() == WebRTCDataChannel.STATE_OPEN:
 			if not _channel_opened:
 				_channel_opened = true
-				# Defer so the current frame finishes before reparenting
+				
 				_load_map.call_deferred()
-
+#loading
 func _load_map():
 	var root = get_tree().get_root()
 	get_parent().remove_child(self)
@@ -64,7 +64,7 @@ func _load_map():
 	await get_tree().process_frame
 
 	emit_signal("match_ready", is_host)
-
+#sending data
 func send_game_data(data: PackedByteArray) -> void:
 	if data_channel and data_channel.get_ready_state() == WebRTCDataChannel.STATE_OPEN:
 		data_channel.put_packet(data)

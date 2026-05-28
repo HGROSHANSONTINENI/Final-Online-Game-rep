@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dn1flk4os0rwv"]
+[gd_scene load_steps=23 format=3 uid="uid://dn1flk4os0rwv"]
 
 [ext_resource type="Script" uid="uid://d6u82yq3pbq" path="res://Scripts/final_weapon.gd" id="1_mjo7v"]
 [ext_resource type="Texture2D" uid="uid://bbanssu2polx8" path="res://Art/Weapon_Axe.png" id="2_6lly2"]
@@ -14,6 +14,10 @@
 [ext_resource type="AudioStream" uid="uid://celju6r7yixju" path="res://SoundEffects/hit_stoneb_2.wav" id="12_cio17"]
 [ext_resource type="AudioStream" uid="uid://bxh8ov5ot51he" path="res://SoundEffects/hardhit_stoneb_1.wav" id="13_mltjk"]
 [ext_resource type="AudioStream" uid="uid://bra6a0d36cpsb" path="res://SoundEffects/hardhit_stoneb_2.wav" id="14_ugxvt"]
+[ext_resource type="AudioStream" uid="uid://b4xm0y3xwpfxy" path="res://SoundEffects/hit_woodb_1.wav" id="15_ugxvt"]
+[ext_resource type="AudioStream" uid="uid://cf5h82adth458" path="res://SoundEffects/hit_woodb_5.wav" id="16_rn18l"]
+[ext_resource type="AudioStream" uid="uid://86mpj5t26sfd" path="res://SoundEffects/hit_woodb_6.wav" id="17_0t86f"]
+[ext_resource type="AudioStream" uid="uid://o5w3bo78jk7b" path="res://SoundEffects/ElevenLabs_Gentle_wind.mp3" id="18_rn18l"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lldje"]
 
@@ -26,7 +30,7 @@ radius = 33.0
 height = 100.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_43ube"]
-radius = 14.1421
+radius = 20.025
 
 [node name="FinalWeapon" type="RigidBody2D"]
 center_of_mass_mode = 1
@@ -60,7 +64,7 @@ texture = ExtResource("2_6lly2")
 flip_h = true
 
 [node name="Handle" type="Marker2D" parent="."]
-position = Vector2(-31, -23)
+position = Vector2(-36, -21)
 
 [node name="AttackHitbox" type="Area2D" parent="."]
 collision_layer = 4
@@ -71,7 +75,7 @@ position = Vector2(62, -2)
 shape = SubResource("CapsuleShape2D_id0s3")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="AttackHitbox"]
-position = Vector2(20, 20)
+position = Vector2(28, 20)
 shape = SubResource("CircleShape2D_43ube")
 
 [node name="SoundManager" type="Node2D" parent="."]
@@ -111,3 +115,22 @@ stream = ExtResource("13_mltjk")
 
 [node name="Brick4" type="AudioStreamPlayer2D" parent="SoundManager"]
 stream = ExtResource("14_ugxvt")
+
+[node name="Wood1" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("15_ugxvt")
+
+[node name="Wood2" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("12_cio17")
+
+[node name="Wood3" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("16_rn18l")
+
+[node name="Wood4" type="AudioStreamPlayer2D" parent="SoundManager"]
+stream = ExtResource("17_0t86f")
+
+[node name="Wind" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("18_rn18l")
+volume_db = 24.0
+pitch_scale = 4.0
+autoplay = true
+parameters/looping = true

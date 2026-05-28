@@ -13,11 +13,11 @@ var is_host = false
 var ping_timer: float = 0.0
 
 func _ready():
-	print("Attempting to connect to: ", url)
+	print("connecting to: ", url)
 	var err = socket.connect_to_url(url)
 	if err != OK:
 		set_process(false)
-		print("Failed to connect: ", err)
+		print("didnt to connect: ", err)
 	else:
 		print("Connecting to WebSocket server...")
 

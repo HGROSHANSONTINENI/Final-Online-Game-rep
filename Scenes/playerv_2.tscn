@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://ctidb1q71h6vb"]
+[gd_scene load_steps=19 format=3 uid="uid://ctidb1q71h6vb"]
 
 [ext_resource type="Script" uid="uid://com1owblrofxu" path="res://Scripts/playerv_2.gd" id="1_qc3a7"]
 [ext_resource type="Texture2D" uid="uid://c4iembd22vg8y" path="res://Art/Viking.png" id="2_agvru"]
@@ -9,6 +9,13 @@
 [ext_resource type="Script" uid="uid://bd8jysxoil4cm" path="res://Scripts/hands.gd" id="4_lnpfg"]
 [ext_resource type="Script" uid="uid://d03avonsc4l41" path="res://Scripts/hands_2.gd" id="6_1qlqi"]
 [ext_resource type="Script" uid="uid://d3vlo6l2jpm66" path="res://Scripts/damage_handler.gd" id="7_fscos"]
+[ext_resource type="Script" uid="uid://cxa2juhuky26" path="res://Scenes/button.gd" id="10_81w60"]
+[ext_resource type="Texture2D" uid="uid://py2032nd2cgd" path="res://Art/ThrowButton.png" id="11_n2vcx"]
+[ext_resource type="Script" uid="uid://erqu2lwwymlc" path="res://Scenes/jump.gd" id="12_jdb2g"]
+[ext_resource type="Texture2D" uid="uid://brveqbbqi7j3h" path="res://Art/JumpButton.png" id="12_l4b1p"]
+[ext_resource type="Texture2D" uid="uid://diduluw50hnmm" path="res://Art/Noclip.png" id="13_l4b1p"]
+[ext_resource type="Script" uid="uid://d2jacta1yt8dj" path="res://Scenes/throw.gd" id="14_ligip"]
+[ext_resource type="Script" uid="uid://cyhpeid6jetfs" path="res://Scenes/touch_screen_button.gd" id="16_4ol4x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3hsr"]
 size = Vector2(56.375, 59.9375)
@@ -24,7 +31,7 @@ max_velocity = 1e+06
 [node name="PlayerSprite" type="Sprite2D" parent="."]
 light_mask = 5
 visibility_layer = 5
-z_index = 1
+z_index = 2
 texture_filter = 3
 position = Vector2(0, -5.96046e-08)
 scale = Vector2(3.59375, 3.57813)
@@ -51,24 +58,23 @@ drag_bottom_margin = 0.01
 script = ExtResource("3_b4pgu")
 cloud_scene = ExtResource("4_cnfc3")
 spawn_interval_max = 5.0
-spawn_y_min = -250.0
 spawn_y_max = 0.0
-cloud_lifetime = 100.0
 extra_spawn_distance = 250.0
 
 [node name="Shoulder" type="Marker2D" parent="."]
 position = Vector2(-31, 18)
 
 [node name="FinalWeapon" parent="." instance=ExtResource("2_qc3a7")]
-z_index = 1
-position = Vector2(95, 9)
+z_index = 2
+position = Vector2(113, 25)
 collision_layer = 2
 collision_mask = 2
 max_velocity = 10000.0
+charge_multyplier = 0.4
 metadata/Type = "Metall"
 
 [node name="Hands" type="Sprite2D" parent="."]
-z_index = 1
+z_index = 2
 texture_filter = 1
 position = Vector2(-32, 20)
 scale = Vector2(3.30322, 2.94141)
@@ -77,6 +83,7 @@ offset = Vector2(10, 3)
 script = ExtResource("4_lnpfg")
 
 [node name="Hands2" type="Sprite2D" parent="."]
+z_index = 1
 texture_filter = 1
 position = Vector2(-138, 18)
 scale = Vector2(3.303, 2.941)
@@ -93,8 +100,50 @@ position = Vector2(24, 18)
 position = Vector2(0, 1)
 node_a = NodePath("..")
 node_b = NodePath("../FinalWeapon")
-softness = 3.0
+softness = 1.0
 motor_target_velocity = 3.49066
 
 [node name="DamageHandler" type="Node2D" parent="."]
 script = ExtResource("7_fscos")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 7
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 130.0
+offset_bottom = 44.0
+text = "Back to menu"
+script = ExtResource("10_81w60")
+
+[node name="Jump" type="TouchScreenButton" parent="CanvasLayer/Control"]
+texture_filter = 1
+position = Vector2(12, 951)
+scale = Vector2(2.96875, 2.84375)
+texture_normal = ExtResource("11_n2vcx")
+action = "JumpCharge"
+script = ExtResource("12_jdb2g")
+
+[node name="Throw" type="TouchScreenButton" parent="CanvasLayer/Control"]
+texture_filter = 1
+position = Vector2(106, 518)
+scale = Vector2(2.969, 2.844)
+texture_normal = ExtResource("12_l4b1p")
+action = "CoolAbility"
+script = ExtResource("14_ligip")
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="CanvasLayer/Control"]
+texture_filter = 1
+position = Vector2(1000, 518)
+scale = Vector2(2.969, 2.844)
+texture_normal = ExtResource("13_l4b1p")
+action = "Noclip"
+script = ExtResource("16_4ol4x")

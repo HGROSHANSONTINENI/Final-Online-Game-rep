@@ -25,7 +25,7 @@ func _ready():
 
 	var sync = $MultiplayerSynchronizer
 	var config = SceneReplicationConfig.new()
-	config.add_property(":global_position")
+	config.add_property(":global_position") # multyplayer sync properties
 	config.add_property(":linear_velocity")
 	config.add_property(":rotation")
 	config.add_property(":modulate")  
@@ -54,11 +54,11 @@ func _process(_delta: float) -> void:
 		return
 	if global_position.y > 800:
 		respawn()
-
+# fire this function when taking damage
 func take_damage(damage: int, knockback: Vector2) -> void:
 	take_damage_rpc.rpc_id(get_multiplayer_authority(), damage, knockback)
 
-@rpc("any_peer", "reliable")
+@rpc("any_peer", "reliable") # to sync the damage too.
 func take_damage_rpc(damage: int, knockback: Vector2) -> void:
 	damage_handler.take_damage(damage, knockback)
 
